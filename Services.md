@@ -117,3 +117,74 @@ print_r($commandClasses);
 
 This would output an array containing registered command classes, including additional commands from the development namespace if development mode is enabled.
 
+***
+
+# BladekitAssetRegistrar
+
+## `Devinci\Bladekit\BladekitAssetRegistrar`
+
+
+The `BladekitAssetRegistrar` class, located within the `Devinci\Bladekit\Services` namespace, is responsible for managing the registration and removal of Bladekit assets in Laravel applications. This class offers methods to initialize asset paths, prompt for confirmation before executing actions, modify directory permissions, retrieve asset paths, add new assets, and remove published assets.
+
+#### Overview
+
+- **Namespace:** `Devinci\Bladekit\Services`
+- **File Location:** [BladekitAssetRegistrar.php](link_to_file)
+- **Dependencies:** Symfony Console Component, Laravel File System Component
+
+#### Core Functionalities
+
+1. **Asset Initialization**: Initialize Bladekit assets by defining their paths.
+2. **Confirmation Prompting**: Prompt the user for confirmation before executing certain actions.
+3. **Directory Permission Modification**: Modify the permissions of specified directories.
+4. **Asset Management**: Retrieve asset paths, add new assets, and remove published assets.
+
+#### Methods
+
+- **`initializeAssets()`:** Initializes the Bladekit assets by defining their paths.
+- **`promptConfirmation(string $message, callable $callback)`:** Prompts the user for confirmation with a given message and executes the provided callback function if the user responds with "yes".
+- **`modifyDirectoryPermissions(string $directory, int $permissions)`:** Modifies the permissions of the specified directory to the provided permissions.
+- **`getAssets(): array`:** Retrieves the paths of the Bladekit assets.
+- **`addAsset(string $tag, array $paths)`:** Adds a new asset path to the Bladekit assets.
+- **`removeAsset(string $tag)`:** Removes published assets associated with the specified tag.
+
+#### Usage
+
+To utilize the functionalities provided by the `BladekitAssetRegistrar`, simply call the appropriate methods as needed within your Laravel application. You can initialize assets, retrieve asset paths, add new assets, and remove published assets seamlessly.
+
+```php
+use Devinci\Bladekit\Services\BladekitAssetRegistrar;
+
+// Initialize assets
+BladekitAssetRegistrar::initializeAssets();
+
+// Retrieve asset paths
+$assets = BladekitAssetRegistrar::getAssets();
+
+// Add new asset
+BladekitAssetRegistrar::addAsset('my-assets', [
+    '/path/to/source' => '/path/to/destination',
+]);
+
+// Remove published asset
+BladekitAssetRegistrar::removeAsset('my-assets');
+```
+
+#### Example
+
+```php
+use Devinci\Bladekit\Services\BladekitAssetRegistrar;
+
+// Prompt for confirmation
+BladekitAssetRegistrar::promptConfirmation('Are you sure you want to delete this asset?', function () {
+    // Delete asset if confirmed
+    BladekitAssetRegistrar::removeAsset('my-assets');
+});
+```
+
+#### References
+
+- [Symfony Console Component Documentation](link_to_symfony_console)
+- [Laravel File System Component Documentation](link_to_laravel_file_system)
+
+The `BladekitAssetRegistrar` class plays a crucial role in managing Bladekit assets within Laravel applications, ensuring efficient asset registration and removal processes.
